@@ -244,6 +244,34 @@ function renderHistory(){
 }
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function removeEntry(i){if(confirm('Eliminare questa registrazione?')){data.entries.splice(i,1);persist();renderHistory()}}
+ 
+function editRace(i){
+ let x=data.entries[i];
+ if(!x||x.type!=='Regata')return;
+
+ let name=prompt('Nome della regata',x.name||'');
+ if(name===null)return;
+ let date=prompt('Data (AAAA-MM-GG)',x.date||'');
+ if(date===null)return;
+ let place=prompt('Località',x.place||'');
+ if(place===null)return;
+ let heats=prompt('Prove disputate',x.heats||'');
+ if(heats===null)return;
+ let position=prompt('Piazzamento finale',x.position||'');
+ if(position===null)return;
+ let wind=prompt('Vento medio (nodi)',x.wind||'');
+ if(wind===null)return;
+ let sea=prompt('Condizioni del mare',x.sea||'');
+ if(sea===null)return;
+ let notes=prompt('Analisi della regata',x.notes||'');
+ if(notes===null)return;
+
+ Object.assign(x,{name,date,place,heats,position,wind,sea,notes});
+ persist();
+ renderHistory();
+ alert('Regata modificata!');
+}
+
 function backup(){
  let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-ilca-backup.json';a.click();URL.revokeObjectURL(a.href);
