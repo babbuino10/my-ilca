@@ -226,41 +226,6 @@ function refresh(){
  document.getElementById('stweight').textContent=data.setups.find(x=>x.weight)?.weight||'—';
  document.getElementById('boat').value=data.boat;
 }
-function renderHistory(){
- let box=document.getElementById('records'),sbox=document.getElementById('setups');
- box.innerHTML=data.entries.length?'':'<p class="muted">Ancora nessuna attività registrata.</p>';
- data.entries.forEach((x,i)=>{
- let div=document.createElement('div');div.className='record';
- let title=x.type==='Regata'?x.name:'Allenamento';
- div.innerHTML='<span class="tag">'+escapeHTML(x.type)+'</span><strong style="margin-top:8px">'+escapeHTML(title||'Allenamento')+'</strong><span class="muted">'+escapeHTML(x.date)+' · '+escapeHTML(x.place||'')+' · '+escapeHTML(x.boat||'')+'</span><p>'+escapeHTML(x.type==='Regata'?'Piazzamento: '+(x.position||'Non indicato')+' · Prove: '+(x.heats||'—'):'Durata: '+x.minutes+' min · Vento: '+(x.wind||'—')+' nodi')+'</p><p>'+escapeHTML(x.notes||x.goal||'')+'</p><button class="secondary" onclick="removeEntry('+i+')">Elimina</button>';
- box.appendChild(div);
- });
- sbox.innerHTML='<h3>Configurazioni salvate</h3>';
- data.setups.forEach(x=>{
- let div=document.createElement('div');div.className='record';
- div.innerHTML='<strong>'+escapeHTML(x.boat)+' · '+escapeHTML(x.date)+'</strong><p>Vento: '+escapeHTML(x.wind||'—')+' nodi · Peso: '+escapeHTML(x.weight||'—')+' kg</p><p>'+escapeHTML([x.vang,x.cunningham,x.outhaul,x.notes].filter(Boolean).join(' · '))+'</p>';
- sbox.appendChild(div);
- });
-}
-function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function removeEntry(i){if(confirm('Eliminare questa registrazione?')){data.entries.splice(i,1);persist();renderHistory()}}
- function editRace(i){
- let x=data.entries[i];
- if(!x||x.type!=='Regata')return;
- let fields=['name','date','place','heats','position','wind','sea','notes'];
- let labels=['Nome della regata','Data (AAAA-MM-GG)','Località','Prove disputate','Piazzamento finale','Vento medio (nodi)','Condizioni del mare','Analisi della regata'];
- let values={};
- for(let j=0;j<fields.length;j++){
-  let v=prompt(labels[j],x[fields[j]]||'');
-  if(v===null)return;
-  values[fields[j]]=v;
- }
- Object.assign(x,values);
- persist();
- renderHistory();
- alert('Regata modificata!');
-}
-function editRace(i){
  let x=data.entries[i];
  if(!x||x.type!=='Regata')return;
 
