@@ -226,6 +226,64 @@ function refresh(){
  document.getElementById('stweight').textContent=data.setups.find(x=>x.weight)?.weight||'—';
  document.getElementById('boat').value=data.boat;
 }
+ function renderHistory(){
+  const el=document.getElementById('historyList');
+  if(!el)return;
+  const items=state.entries||[];
+  if(!items.length){
+    el.innerHTML='<p>Nessuna attività registrata.</p>';
+    return;
+  }
+  el.innerHTML=items.map((x,i)=>{
+    return '<div class="history-item">'+
+      '<strong>'+escapeHTML(x.name||x.type||'Attività')+'</strong>'+
+      '<p>'+escapeHTML(x.date||'')+' · '+escapeHTML(x.place||'')+'</p>'+
+      (x.type==='Regata'?'<button class="secondary" onclick="editRace('+i+')">Modifica</button> ':'')+
+      '<button class="secondary" onclick="removeEntry('+i+')">Elimina</button>'+
+    '</div>';
+  }).join('');
+}
+
+function escapeHTML(s){
+  return String(s??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function removeEntry(i){
+  if(!confirm('Eliminare questa attività?'))return;
+  state.entries.splice(i,1);
+  save();
+  renderHistory();
+}
+
+function editRace(i){
+  const x=state.entries[i];
+  if(!x||x.type!=='Regata')return;
+
+  const fields=[
+    ['name','Nome regata'],
+    ['date','Data'],
+    ['place','Luogo'],
+    ['heats','Numero prove'],
+    ['position','Posizione'],
+    ['wind','Vento'],
+    ['sea','Mare'],
+    ['notes','Note']
+  ];
+
+  const values={};
+  for(const [key,label] of fields){
+    const value=prompt(label,x[key]??'');
+    if(value===null)return;
+    values[key]=value;
+  }
+
+  Object.assign(x,values);
+  save();
+  renderHistory();
+  alert('Regata modificata!');
+}
  let x=data.entries[i];
  if(!x||x.type!=='Regata')return;
 
