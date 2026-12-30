@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102c43">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MY ILCA">
+<title>MY ILCA</title>
+<style>
+:root{--navy:#102c43;--blue:#167caf;--pale:#eaf3f8;--bg:#f4f7fa;--ink:#183247;--muted:#718493}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:25px 20px 20px}
+.brand{font-size:27px;font-weight:850;letter-spacing:2px}
+.sub{font-size:11px;letter-spacing:2px;color:#b9d4e5;margin-top:5px}
+.hero{margin-top:20px;height:175px;border-radius:16px;overflow:hidden;background:linear-gradient(150deg,#1d7197,#0b304b);position:relative}
+.hero img{width:100%;height:100%;object-fit:cover}
+.heroText{position:absolute;bottom:0;left:0;right:0;padding:24px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:white}
+.heroText strong{font-size:21px}
+main{padding:18px 15px 100px;max-width:850px;margin:auto}
+h2{font-size:22px;margin:5px 0 15px}
+.muted{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:white;border:1px solid #e4ebf0;border-radius:15px;padding:16px;box-shadow:0 2px 8px #18324708}
+.metric{font-size:27px;font-weight:800;color:var(--navy)}
+.metricLabel{font-size:12px;color:var(--muted);margin-top:4px}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.menu button{background:white;border:1px solid #e2eaf0;border-radius:13px;padding:16px 10px;text-align:left;color:var(--ink);font-weight:700;font-size:14px}
+.menu span{display:block;font-size:22px;margin-bottom:8px}
+button{cursor:pointer}
+.primary{border:0;background:var(--blue);color:white;padding:13px 17px;border-radius:11px;font-size:15px;font-weight:700;width:100%;margin-top:12px}
+.secondary{background:#e8f1f6;color:var(--navy);border:0;padding:11px 14px;border-radius:10px;font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e1e9ee;display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:#718493;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+nav button b{font-size:20px}
+nav button.active{color:var(--blue);font-weight:800}
+.panel{background:white;border:1px solid #e2eaf0;border-radius:15px;padding:16px;margin-bottom:12px}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d6e0e7;border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:15px}
+textarea{min-height:85px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.record{background:white;border:1px solid #e1e9ee;padding:14px;border-radius:12px;margin:10px 0}
+.record strong{display:block;margin-bottom:5px}
+.tag{display:inline-block;background:var(--pale);color:#17648a;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}
+.hidden{display:none!important}
+footer{text-align:center;color:#8a9ba7;font-size:11px;padding:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">⛵ MY ILCA</div>
+ <div class="sub">SAILING PERFORMANCE LOGBOOK</div>
+ <div class="hero">
+  <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85" alt="Mare e navigazione" onerror="this.style.display='none'">
+  <div class="heroText"><strong>Benvenuto a bordo!</strong><br><small>Il tuo diario personale di vela · Bari</small></div>
+ </div>
+</header>
+<main>
+<section id="home">
+ <h2>La tua stagione</h2>
+ <div class="cards">
+  <div class="card"><div class="metric" id="total">0</div><div class="metricLabel">Uscite registrate</div></div>
+  <div class="card"><div class="metric" id="hours">0 h</div><div class="metricLabel">Ore in acqua</div></div>
+  <div class="card"><div class="metric" id="races">0</div><div class="metricLabel">Regate</div></div>
+  <div class="card"><div class="metric" id="best">—</div><div class="metricLabel">Miglior piazzamento</div></div>
+ </div>
+ <div class="panel" style="margin-top:15px">
+  <strong>La mia barca</strong>
+  <label>Classe ILCA</label>
+  <select id="boat" onchange="saveBoat()">
+   <option>ILCA 4</option><option>ILCA 6</option><option>ILCA 7</option>
+  </select>
+  <p class="muted">Potrai cambiare classe senza perdere lo storico.</p>
+ </div>
+ <h2>Le mie attività</h2>
+ <div class="menu">
+  <button onclick="show('training')"><span>📝</span>Allenamenti</button>
+  <button onclick="show('race')"><span>🏆</span>Regate</button>
+  <button onclick="show('setup')"><span>⚙️</span>Setup barca</button>
+  <button onclick="show('stats')"><span>📊</span>Statistiche</button>
+ </div>
+ <button class="primary" onclick="show('training')">＋ Registra una nuova uscita</button>
+</section>
+
+<section id="training" class="hidden">
+ <h2>Nuovo allenamento</h2>
+ <div class="panel">
+  <form onsubmit="addEntry(event,'Allenamento')">
+   <label>Data</label><input type="date" id="td" required>
+   <label>Località</label><input id="tp" value="Bari" required>
+   <div class="row">
+    <div><label>Durata (minuti)</label><input type="number" id="th" min="1" value="90" required></div>
+    <div><label>Vento (nodi)</label><input type="number" id="tw" min="0" step=".5"></div>
+   </div>
+   <label>Direzione del vento</label>
+   <select id="twind"><option>Nord</option><option>Nord-Est</option><option>Est</option><option>Sud-Est</option><option>Sud</option><option>Sud-Ovest</option><option>Ovest</option><option>Nord-Ovest</option></select>
+   <label>Condizioni del mare</label>
+   <select id="tsea"><option>Calmo</option><option>Poco mosso</option><option>Mosso</option><option>Molto mosso</option></select>
+   <label>Obiettivo dell'allenamento</label><input id="tgoal" placeholder="Es. partenze, virate, velocità">
+   <label>Note e miglioramenti</label><textarea id="tnotes" placeholder="Come è andata? Cosa vuoi migliorare?"></textarea>
+   <button class="primary">Salva allenamento</button>
+  </form>
+ </div>
+</section>
+
+<section id="race" class="hidden">
+ <h2>Nuova regata</h2>
+ <div class="panel">
+  <form onsubmit="addEntry(event,'Regata')">
+   <label>Nome della regata</label><input id="rn" placeholder="Es. Campionato zonale" required>
+   <label>Data</label><input type="date" id="rd" required>
+   <label>Località</label><input id="rp" value="Bari" required>
+   <div class="row">
+    <div><label>Prove disputate</label><input type="number" id="rheats" min="1" value="1"></div>
+    <div><label>Piazzamento finale</label><input type="number" id="rpos" min="1" placeholder="Es. 5"></div>
+   </div>
+   <label>Vento medio (nodi)</label><input type="number" id="rw" min="0" step=".5">
+   <label>Condizioni del mare</label>
+   <select id="rsea"><option>Calmo</option><option>Poco mosso</option><option>Mosso</option><option>Molto mosso</option></select>
+   <label>Analisi della regata</label><textarea id="rnotes" placeholder="Partenze, velocità, tattica, errori, aspetti positivi..."></textarea>
+   <button class="primary">Salva regata</button>
+  </form>
+ </div>
+</section>
+
+<section id="setup" class="hidden">
+ <h2>Setup della barca</h2>
+ <div class="panel">
+  <form onsubmit="addSetup(event)">
+   <label>Data</label><input id="sd" type="date" required>
+   <label>Classe</label><select id="sc"><option>ILCA 4</option><option>ILCA 6</option><option>ILCA 7</option></select>
+   <label>Vento durante la prova (nodi)</label><input id="sw" type="number" min="0" step=".5">
+   <label>Vang</label><input id="vang" placeholder="Annotazioni">
+   <label>Cunningham</label><input id="cunningham" placeholder="Annotazioni">
+   <label>Outhaul</label><input id="outhaul" placeholder="Annotazioni">
+   <label>Altre regolazioni</label><textarea id="snotes" placeholder="Deriva, timone, sensazioni e osservazioni..."></textarea>
+   <label>Peso timoniere (kg)</label><input id="weight" type="number" min="1" step=".1">
+   <button class="primary">Salva configurazione</button>
+  </form>
+ </div>
+</section>
+
+<section id="stats" class="hidden">
+ <h2>Le mie statistiche</h2>
+ <div class="cards">
+  <div class="card"><div class="metric" id="sttotal">0</div><div class="metricLabel">Uscite</div></div>
+  <div class="card"><div class="metric" id="sthours">0 h</div><div class="metricLabel">Ore totali</div></div>
+  <div class="card"><div class="metric" id="straces">0</div><div class="metricLabel">Regate</div></div>
+  <div class="card"><div class="metric" id="stweight">—</div><div class="metricLabel">Ultimo peso (kg)</div></div>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <strong>Il tuo andamento</strong>
+  <p class="muted">I dati delle tue uscite saranno raccolti qui. Confronta risultati e condizioni nel tempo.</p>
+ </div>
+ <div class="panel">
+  <strong>Backup dei dati</strong>
+  <p class="muted">Esporta una copia dei tuoi dati per conservarla al sicuro.</p>
+  <button class="secondary" onclick="backup()">Scarica backup JSON</button>
+ </div>
+</section>
+
+<section id="history" class="hidden">
+ <h2>Storico attività</h2>
+ <div id="records"></div>
+ <div id="setups"></div>
+ <button class="secondary" onclick="backup()">Esporta tutti i dati</button>
+</section>
+</main>
+<nav>
+ <button class="active" data-page="home" onclick="show('home')"><b>⌂</b>Home</button>
+ <button data-page="training" onclick="show('training')"><b>📝</b>Diario</button>
+ <button data-page="race" onclick="show('race')"><b>🏆</b>Regate</button>
+ <button data-page="setup" onclick="show('setup')"><b>⚙️</b>Setup</button>
+ <button data-page="history" onclick="show('history')"><b>▤</b>Storico</button>
+</nav>
+<footer>MY ILCA · Il tuo diario, la tua barca, i tuoi progressi.</footer>
+<script>
+const KEY='myilca-v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"entries":[],"setups":[],"boat":"ILCA 4"}');
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));refresh()}
+function show(id){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ if(id==='history')renderHistory();
+ refresh();window.scrollTo(0,0);
+}
+function val(id){return document.getElementById(id).value}
+function addEntry(e,type){
+ e.preventDefault();
+ let d=type==='Allenamento'?{
+ date:val('td'),place:val('tp'),minutes:Number(val('th')),wind:val('tw'),
+ direction:val('twind'),sea:val('tsea'),goal:val('tgoal'),notes:val('tnotes')
+ }:{
+ date:val('rd'),name:val('rn'),place:val('rp'),heats:val('rheats'),
+ position:val('rpos'),wind:val('rw'),sea:val('rsea'),notes:val('rnotes')
+ };
+ data.entries.unshift({type,...d,boat:data.boat,created:new Date().toISOString()});
+ persist();e.target.reset();show('history');
+ alert(type+' salvato!');
+}
+function addSetup(e){
+ e.preventDefault();
+ data.setups.unshift({date:val('sd'),boat:val('sc'),wind:val('sw'),
+ vang:val('vang'),cunningham:val('cunningham'),outhaul:val('outhaul'),
+ notes:val('snotes'),weight:val('weight')});
+ persist();e.target.reset();show('history');alert('Configurazione salvata!');
+}
+function saveBoat(){data.boat=val('boat');persist()}
+function refresh(){
+ let es=data.entries,rs=es.filter(x=>x.type==='Regata');
+ let hrs=es.filter(x=>x.type==='Allenamento').reduce((s,x)=>s+x.minutes/60,0);
+ let positions=rs.map(x=>Number(x.position)).filter(x=>x>0);
+ let best=positions.length?Math.min(...positions):'—';
+ ['total','sttotal'].forEach(id=>document.getElementById(id).textContent=es.filter(x=>x.type==='Allenamento').length);
+ ['hours','sthours'].forEach(id=>document.getElementById(id).textContent=hrs.toFixed(1)+' h');
+ ['races','straces'].forEach(id=>document.getElementById(id).textContent=rs.length);
+ document.getElementById('best').textContent=best;
+ document.getElementById('stweight').textContent=data.setups.find(x=>x.weight)?.weight||'—';
+ document.getElementById('boat').value=data.boat;
+}
+function renderHistory(){
+ let box=document.getElementById('records'),sbox=document.getElementById('setups');
+ box.innerHTML=data.entries.length?'':'<p class="muted">Ancora nessuna attività registrata.</p>';
+ data.entries.forEach((x,i)=>{
+ let div=document.createElement('div');div.className='record';
+ let title=x.type==='Regata'?x.name:'Allenamento';
+ div.innerHTML='<span class="tag">'+escapeHTML(x.type)+'</span><strong style="margin-top:8px">'+escapeHTML(title||'Allenamento')+'</strong><span class="muted">'+escapeHTML(x.date)+' · '+escapeHTML(x.place||'')+' · '+escapeHTML(x.boat||'')+'</span><p>'+escapeHTML(x.type==='Regata'?'Piazzamento: '+(x.position||'Non indicato')+' · Prove: '+(x.heats||'—'):'Durata: '+x.minutes+' min · Vento: '+(x.wind||'—')+' nodi')+'</p><p>'+escapeHTML(x.notes||x.goal||'')+'</p><button class="secondary" onclick="removeEntry('+i+')">Elimina</button>';
+ box.appendChild(div);
+ });
+ sbox.innerHTML='<h3>Configurazioni salvate</h3>';
+ data.setups.forEach(x=>{
+ let div=document.createElement('div');div.className='record';
+ div.innerHTML='<strong>'+escapeHTML(x.boat)+' · '+escapeHTML(x.date)+'</strong><p>Vento: '+escapeHTML(x.wind||'—')+' nodi · Peso: '+escapeHTML(x.weight||'—')+' kg</p><p>'+escapeHTML([x.vang,x.cunningham,x.outhaul,x.notes].filter(Boolean).join(' · '))+'</p>';
+ sbox.appendChild(div);
+ });
+}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function removeEntry(i){if(confirm('Eliminare questa registrazione?')){data.entries.splice(i,1);persist();renderHistory()}}
+function backup(){
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-ilca-backup.json';a.click();URL.revokeObjectURL(a.href);
+}
+let today=new Date().toISOString().slice(0,10);
+['td','rd','sd'].forEach(id=>document.getElementById(id).value=today);
+refresh();
+</script>
+</body>
+</html>
