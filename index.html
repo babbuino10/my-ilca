@@ -160,6 +160,9 @@ footer{text-align:center;color:#8a9ba7;font-size:11px;padding:12px}
   <strong>Backup dei dati</strong>
   <p class="muted">Esporta una copia dei tuoi dati per conservarla al sicuro.</p>
   <button class="secondary" onclick="backup()">Scarica backup JSON</button>
+<input type="file" id="backupFile" accept=".json,application/json" hidden onchange="restoreBackup(event)">
+<button class="secondary" onclick="document.getElementById('backupFile').click()">Importa backup</button>
+  
  </div>
 </section>
 
