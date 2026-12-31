@@ -243,24 +243,20 @@ function refresh(){
     '</div>';
   }).join('');
 }
-
 function escapeHTML(s){
   return String(s??'').replace(/[&<>"']/g,c=>({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[c]));
 }
-
 function removeEntry(i){
   if(!confirm('Eliminare questa attività?'))return;
   state.entries.splice(i,1);
   save();
   renderHistory();
 }
-
 function editRace(i){
   const x=state.entries[i];
   if(!x||x.type!=='Regata')return;
-
   const fields=[
     ['name','Nome regata'],
     ['date','Data'],
@@ -271,14 +267,12 @@ function editRace(i){
     ['sea','Mare'],
     ['notes','Note']
   ];
-
   const values={};
   for(const [key,label] of fields){
     const value=prompt(label,x[key]??'');
     if(value===null)return;
     values[key]=value;
   }
-
   Object.assign(x,values);
   save();
   renderHistory();
@@ -286,7 +280,6 @@ function editRace(i){
 }
  let x=data.entries[i];
  if(!x||x.type!=='Regata')return;
-
  let name=prompt('Nome della regata',x.name||'');
  if(name===null)return;
  let date=prompt('Data (AAAA-MM-GG)',x.date||'');
@@ -303,13 +296,11 @@ function editRace(i){
  if(sea===null)return;
  let notes=prompt('Analisi della regata',x.notes||'');
  if(notes===null)return;
-
  Object.assign(x,{name,date,place,heats,position,wind,sea,notes});
  persist();
  renderHistory();
  alert('Regata modificata!');
 }
-
 function backup(){
  let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-ilca-backup.json';a.click();URL.revokeObjectURL(a.href);
